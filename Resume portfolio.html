@@ -1,0 +1,136 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#03060F;font-family:'Share Tech Mono',monospace;color:#e0f7f4;overflow-x:hidden;}
+  #cv{display:block;width:100%;height:420px;}
+  .port{background:#03060F;padding:0;min-height:420px;}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid #0ff2;position:relative;z-index:10;}
+  .logo{font-family:'Orbitron',sans-serif;font-size:15px;color:#00FFB3;letter-spacing:3px;}
+  .nav-links{display:flex;gap:20px;}
+  .nav-links a{font-size:11px;color:#7fffd4aa;text-decoration:none;letter-spacing:2px;cursor:pointer;transition:color .2s;}
+  .nav-links a:hover{color:#00FFB3;}
+  .hero-wrap{position:relative;height:420px;overflow:hidden;}
+  #cv{position:absolute;top:0;left:0;width:100%;height:100%;}
+  .hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;pointer-events:none;}
+  .hero-title{font-family:'Orbitron',sans-serif;font-size:28px;color:#00FFB3;letter-spacing:6px;text-shadow:0 0 30px #00FFB366;animation:pulse 3s ease-in-out infinite;}
+  .hero-sub{font-size:11px;color:#7fffd4bb;letter-spacing:3px;margin-top:10px;}
+  .tag{display:inline-block;background:#00FFB308;border:1px solid #00FFB344;border-radius:3px;padding:3px 10px;margin:4px;font-size:10px;color:#00FFB3cc;letter-spacing:1px;}
+  @keyframes pulse{0%,100%{text-shadow:0 0 20px #00FFB344;}50%{text-shadow:0 0 50px #00FFB3aa,0 0 80px #00FFB355;}}
+  .sections{padding:0 24px 24px;}
+  .section-title{font-family:'Orbitron',sans-serif;font-size:12px;color:#00FFB3;letter-spacing:4px;margin:28px 0 14px;border-left:3px solid #00FFB3;padding-left:12px;}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .card{background:#070E1E;border:1px solid #00FFB322;border-radius:6px;padding:16px;transition:border-color .3s,transform .3s;cursor:default;}
+  .card:hover{border-color:#00FFB3aa;transform:translateY(-3px);}
+  .card-label{font-size:10px;color:#7fffd488;letter-spacing:2px;margin-bottom:6px;}
+  .card-val{font-family:'Orbitron',sans-serif;font-size:22px;color:#00FFB3;margin-bottom:4px;}
+  .card-trend{font-size:10px;color:#FF6B6B;}
+  .card-trend.up{color:#00FFB3;}
+  .bar-wrap{margin-top:24px;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .bar-label{font-size:10px;color:#7fffd4aa;width:90px;text-align:right;letter-spacing:1px;}
+  .bar-bg{flex:1;background:#070E1E;border-radius:2px;height:14px;overflow:hidden;border:1px solid #00FFB311;}
+  .bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#00FFB3,#00c896);position:relative;animation:growBar 1.5s ease-out forwards;transform-origin:left;}
+  @keyframes growBar{from{width:0!important;}to{}}
+  .bar-pct{font-size:10px;color:#00FFB3cc;width:38px;}
+  .scatter{position:relative;height:160px;background:#070E1E;border:1px solid #00FFB311;border-radius:6px;margin-top:16px;overflow:hidden;}
+  .dot{position:absolute;border-radius:50%;cursor:pointer;transition:transform .2s;}
+  .dot:hover{transform:scale(1.5);}
+  .dot-label{position:absolute;font-size:9px;color:#7fffd4cc;white-space:nowrap;pointer-events:none;letter-spacing:1px;}
+  .axis-x{position:absolute;bottom:18px;left:0;right:0;height:1px;background:#00FFB322;}
+  .axis-y{position:absolute;top:0;bottom:0;left:40px;width:1px;background:#00FFB322;}
+  .axis-lx{position:absolute;bottom:4px;font-size:9px;color:#7fffd455;letter-spacing:1px;}
+  .footer{border-top:1px solid #00FFB211;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+  .footer-name{font-family:'Orbitron',sans-serif;font-size:11px;color:#00FFB3;letter-spacing:3px;}
+  .btn{background:transparent;border:1px solid #00FFB3;color:#00FFB3;padding:7px 18px;border-radius:3px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;cursor:pointer;transition:background .2s,color .2s;}
+  .btn:hover{background:#00FFB3;color:#03060F;}
+  .skills-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .wave-wrap{height:70px;position:relative;overflow:hidden;margin-top:16px;background:#070E1E;border:1px solid #00FFB311;border-radius:6px;}
+  canvas.wave{width:100%;height:100%;}
+</style>
+<div class="port">
+  <nav>
+    <div class="logo">DATAFOLIO</div>
+    <div class="nav-links">
+      <a>INSIGHTS</a><a>ANALYSIS</a><a>SKILLS</a><a>CONTACT</a>
+    </div>
+  </nav>
+
+  <div class="hero-wrap">
+    <canvas id="cv"></canvas>
+    <div class="hero-text">
+      <div class="hero-title">DATA ANALYST</div>
+      <div class="hero-sub">TURNING RAW DATA INTO DECISIONS</div>
+      <div style="margin-top:14px;">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Power BI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sections">
+    <div class="section-title">KEY METRICS</div>
+    <div class="cards">
+      <div class="card"><div class="card-label">DATASETS ANALYZED</div><div class="card-val">247</div><div class="card-trend up">↑ 18 this year</div></div>
+      <div class="card"><div class="card-label">ACCURACY RATE</div><div class="card-val">96.4%</div><div class="card-trend up">↑ top quartile</div></div>
+      <div class="card"><div class="card-label">MODELS DEPLOYED</div><div class="card-val">31</div><div class="card-trend">↑ 7 in prod</div></div>
+    </div>
+
+    <div class="section-title">TOOLS PROFICIENCY</div>
+    <div class="bar-wrap">
+      <div class="bar-row"><div class="bar-label">Python</div><div class="bar-bg"><div class="bar-fill" style="width:94%"></div></div><div class="bar-pct">94%</div></div>
+      <div class="bar-row"><div class="bar-label">SQL</div><div class="bar-bg"><div class="bar-fill" style="width:91%"></div></div><div class="bar-pct">91%</div></div>
+      <div class="bar-row"><div class="bar-label">Tableau</div><div class="bar-bg"><div class="bar-fill" style="width:83%"></div></div><div class="bar-pct">83%</div></div>
+      <div class="bar-row"><div class="bar-label">ML / sklearn</div><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div><div class="bar-pct">78%</div></div>
+      <div class="bar-row"><div class="bar-label">Power BI</div><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div><div class="bar-pct">70%</div></div>
+    </div>
+
+    <div class="section-title">PROJECT IMPACT (ROI vs COMPLEXITY)</div>
+    <div class="scatter" id="scatter">
+      <div class="axis-x"></div>
+      <div class="axis-y"></div>
+      <div class="axis-lx" style="left:42px;">LOW</div>
+      <div class="axis-lx" style="right:8px;">HIGH COMPLEXITY →</div>
+    </div>
+
+    <div class="section-title">TREND SIGNAL</div>
+    <div class="wave-wrap"><canvas class="wave" id="wv"></canvas></div>
+
+    <div class="section-title">EXPERTISE AREAS</div>
+    <div class="skills-row" id="skills"></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-name">ALEX SHARMA · DATA ANALYST</div>
+    <button class="btn" onclick="this.textContent='DOWNLOADING..';setTimeout(()=>this.textContent='DOWNLOAD CV',1500)">DOWNLOAD CV</button>
+  </div>
+</div>
+
+<script>
+const canvas=document.getElementById('cv');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.offsetWidth;H=canvas.offsetHeight;canvas.width=W;canvas.height=H;}
+function makePts(){pts=[];for(let i=0;i<90;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.5});}
+function drawBg(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#03060F';ctx.fillRect(0,0,W,H);}
+function drawPts(){pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='#00FFB3aa';ctx.fill();});
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<90){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(0,255,179,${.18*(1-d/90)})`;ctx.lineWidth=.5;ctx.stroke();}}}
+function loop(){drawBg();drawPts();requestAnimationFrame(loop);}
+resize();makePts();loop();
+window.addEventListener('resize',()=>{resize();makePts();});
+
+const sc=document.getElementById('scatter');
+const proj=[{label:'Churn Model',x:72,y:30,c:'#00FFB3',s:14},{label:'Sales Forecast',x:55,y:50,c:'#00FFB3',s:12},{label:'A/B Engine',x:35,y:38,c:'#7fffd4',s:10},{label:'NLP Review',x:82,y:20,c:'#FF6B6B',s:13},{label:'KPI Dashboard',x:25,y:60,c:'#7fffd4',s:9},{label:'Anomaly Detect',x:65,y:42,c:'#FF6B6B',s:11}];
+proj.forEach(p=>{const d=document.createElement('div');d.className='dot';const sw=sc.offsetWidth||300,sh=sc.offsetHeight||160;d.style.cssText=`left:${40+p.x*(sw-50)/100}px;bottom:${20+p.y*(sh-30)/100}px;width:${p.s}px;height:${p.s}px;background:${p.c};box-shadow:0 0 8px ${p.c}66;`;sc.appendChild(d);const lbl=document.createElement('div');lbl.className='dot-label';lbl.textContent=p.label;lbl.style.cssText=`left:${42+p.x*(sw-50)/100}px;bottom:${32+p.y*(sh-30)/100}px;`;sc.appendChild(lbl);});
+
+const wc=document.getElementById('wv');const wctx=wc.getContext('2d');let wt=0;
+function wloop(){wc.width=wc.offsetWidth;wc.height=wc.offsetHeight;const ww=wc.width,wh=wc.height;wctx.clearRect(0,0,ww,wh);wctx.beginPath();wctx.moveTo(0,wh/2);for(let x=0;x<ww;x++){const y=wh/2-Math.sin((x/ww)*Math.PI*6+wt)*22-Math.sin((x/ww)*Math.PI*3+wt*.7)*10;x===0?wctx.moveTo(x,y):wctx.lineTo(x,y);}wctx.strokeStyle='#00FFB3';wctx.lineWidth=2;wctx.shadowColor='#00FFB3';wctx.shadowBlur=10;wctx.stroke();wt+=.04;requestAnimationFrame(wloop);}
+wloop();
+
+const skills=['Exploratory Data Analysis','Statistical Modeling','Data Visualization','Feature Engineering','Time Series Analysis','NLP','ETL Pipelines','A/B Testing','Predictive Analytics','Deep Learning'];
+const skw=document.getElementById('skills');
+skills.forEach(s=>{const el=document.createElement('span');el.className='tag';el.textContent=s;skw.appendChild(el);});
+</script>
